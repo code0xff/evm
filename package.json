@@ -6,9 +6,9 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/code0xff/evm-observatory.git"
+    "url": "https://github.com/code0xff/evm.git"
   },
-  "homepage": "https://code0xff.github.io/evm-observatory/",
+  "homepage": "https://code0xff.github.io/evm/",
   "type": "module",
   "engines": {
     "node": ">=24"

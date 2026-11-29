@@ -1,4 +1,4 @@
-export const repository = 'https://github.com/code0xff/evm-observatory'
+export const repository = 'https://github.com/code0xff/evm'
 export const arcSource = 'https://www.arc.io/blog/indexing-and-simulating-arc-correctly'
 
 export type Network = {
