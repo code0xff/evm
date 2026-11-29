@@ -3,8 +3,11 @@ import { z } from 'zod'
 import type { Network } from '../src/catalog'
 
 const quantity = z.string().regex(/^0x[0-9a-f]+$/i).transform(value => BigInt(value))
-const hash = z.string().regex(/^0x[0-9a-f]{64}$/i)
-const headerSchema = z.object({ number: quantity, hash, baseFeePerGas: quantity.nullish() })
+const hash = z.string().regex(/^0x[0-9a-f]{64}$/i).transform(value => value as `0x${string}`)
+const headerSchema = z.object({
+  number: quantity, hash, parentHash: hash, timestamp: quantity,
+  baseFeePerGas: quantity.nullish(), parentBeaconBlockRoot: hash.nullish(),
+})
 export type Header = z.infer<typeof headerSchema>
 
 export function rpc(endpoint: string) {

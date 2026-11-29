@@ -34,8 +34,8 @@ test('Osaka executes the canonical bytecode and precompile vectors', { timeout: 
   await anvil('osaka', 18545, async request => {
     const header = await block(request, 'latest')
     assert.ok(header.baseFeePerGas)
-    for (const id of [3198, 3855, 1153, 5656, 2537, 7939, 7951]) {
-      for (const vector of cases(id, header.baseFeePerGas)) {
+    for (const id of [3198, 3855, 1153, 4844, 5656, 2537, 7702, 7939, 7951]) {
+      for (const vector of cases(id, header)) {
         for (const input of [vector.control, vector.probe]) {
           const result = await request('eth_call', callParams(input, numberToHex(header.number)))
           assert.equal(result, vector.expected, `${id}: ${vector.name}`)
@@ -43,6 +43,23 @@ test('Osaka executes the canonical bytecode and precompile vectors', { timeout: 
       }
     }
   })
+})
+
+test('Prague rejects an EOA call without the delegation', { timeout: 15_000 }, async () => {
+  await anvil('prague', 18547, async request => {
+    const [vector] = cases(7702)
+    const { authorizationList: _, ...plain } = vector.probe
+    assert.equal(await request('eth_call', callParams(plain, 'latest')), '0x')
+    assert.equal(await request('eth_call', callParams(vector.probe, 'latest')), vector.expected)
+  })
+})
+
+test('System contract vectors use the pinned header', () => {
+  const header = { number: 10n, parentHash: `0x${'11'.repeat(32)}`, timestamp: 1000n,
+    parentBeaconBlockRoot: `0x${'22'.repeat(32)}` } as const
+  assert.equal(cases(2935, header)[0].expected, header.parentHash)
+  assert.equal(cases(4788, header)[0].expected, header.parentBeaconBlockRoot)
+  assert.equal(cases(4788, { ...header, parentBeaconBlockRoot: null })[0].exact, false)
 })
 
 test('London accepts the control and rejects PUSH0 before Shanghai', { timeout: 15_000 }, async () => {

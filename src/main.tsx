@@ -302,7 +302,7 @@ function Changes({ data }: { data: Snapshot }) {
   </Panel>
 }
 
-const sections = ['probes', 'logs', 'status', 'stale', 'fork', 'early'] as const
+const sections = ['probes', 'sys', 'logs', 'status', 'stale', 'fork', 'early'] as const
 
 function Methodology() {
   const { t } = useT()

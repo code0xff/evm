@@ -68,7 +68,7 @@ async function call(request: Rpc, input: Input, header: Header) {
 async function runCases(request: Rpc, header: Header, eip: number, context: EvidenceContext) {
   const results: Outcome[] = []
   const evidence: Evidence[] = []
-  for (const test of cases(eip, header.baseFeePerGas ?? undefined)) {
+  for (const test of cases(eip, header)) {
     let actual: string
     let outcome: Outcome
     try {
@@ -89,6 +89,9 @@ async function runCases(request: Rpc, header: Header, eip: number, context: Evid
       actual = await call(request, test.probe, header)
       outcome = actual === test.expected ? 'pass' : 'difference'
       if (eip === 7951 && test.probe.to && test.expected !== '0x' && actual === '0x') outcome = 'negative'
+      if (test.emptyIsAbsent && actual === '0x') outcome = 'negative'
+      else if (test.emptyInconclusive && actual === '0x') outcome = 'inconclusive'
+      else if (test.exact === false && outcome !== 'negative') outcome = 'inconclusive'
     } catch (error) {
       actual = rpcIssue(error)
       outcome = actual === 'Invalid opcode' ? 'negative' : 'inconclusive'
@@ -134,11 +137,11 @@ export async function verify(network: Network, now: string, connect: (url: strin
           negative = item.eip === 7951
             ? results[0] === 'negative' && results[3] === 'difference' && evidence[3]?.actual === numberToHex(0, {size: 32})
             : results.length > 0 && results.every(outcome => outcome === 'negative')
-          if (!results.length) item.issue = 'Pinned RPC block has no baseFeePerGas.'
+          if (!results.length) item.issue = 'Pinned RPC block lacks the header field this probe needs.'
           else if (negative) item.issue = 'Negative result requires corroboration from a second endpoint.'
           else if (passes === results.length) {
             // EIP-7951's arithmetic edge cases require additional vectors.
-            item.status = item.eip === 7951 || item.eip === 2537 ? 'partial' : 'supported'
+            item.status = item.eip === 7951 || item.eip === 2537 || item.eip === 4844 ? 'partial' : 'supported'
             item.issue = null
           } else if (passes && results.includes('difference') && !results.includes('inconclusive')) {
             item.status = 'modified'
