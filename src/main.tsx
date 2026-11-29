@@ -1,197 +1,373 @@
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { eips, forks, networks, repository, type Network } from './catalog'
-import { snapshot, stale, type Assessment, type Snapshot, type Status } from './model'
+import { I18nProvider, LocaleSwitch, useT, type Translate } from './i18n'
+import { snapshot, stale, type Assessment, type Snapshot, type Status as StatusKey } from './model'
+import { chip, Icon, iconBtn, label, link, Mark, navItem, PageHead, Panel, Stat, Status, StatusMark, Tag } from './ui'
 import './style.css'
 
 const base = import.meta.env.BASE_URL
-const labels: Record<Status, string> = {
-  supported: 'Verified', partial: 'Partial', modified: 'Modified', unsupported: 'Unsupported', unknown: 'Unknown',
-}
-const symbols: Record<Status, string> = {
-  supported: '✓', partial: '◐', modified: '◇', unsupported: '×', unknown: '·',
-}
+const latestPath = `${base}data/latest.json`
 const formatDate = (value: string) => new Date(value).toISOString().replace('T', ' ').slice(0, 16) + ' UTC'
 const spec = (id: number) => `https://eips.ethereum.org/EIPS/eip-${id}`
-const latestPath = `${base}data/latest.json`
-const tabs = ['Hardforks', 'EIPs', 'Changes', 'Methodology'] as const
+const ext = { target: '_blank', rel: 'noreferrer noopener' } as const
+const statuses: StatusKey[] = ['supported', 'partial', 'modified', 'unsupported', 'unknown']
+
+const tabs = ['hardforks', 'eips', 'changes', 'methodology'] as const
 type Tab = typeof tabs[number]
-const readLocation = () => {
-  const [view, cell] = location.hash.slice(1).split('/')
-  return { tab: tabs.find(item => item.toLowerCase() === view) ?? tabs[0], cell: cell ?? '' }
+
+type Fork = typeof forks[number]
+const forkEips = (fork: Fork) => eips.filter(eip => (fork.ids as readonly number[]).includes(eip.id))
+const forkOf = (id: number) => forks.find(fork => (fork.ids as readonly number[]).includes(id))
+/** EIPs whose fork has no mainnet date cannot be live on Ethereum itself. */
+const unscheduled = (id: number) => forkOf(id)?.date === null
+const notActivated = (network: Network, id: number) => network.id === 'ethereum' && unscheduled(id)
+
+function readLocation() {
+  const [view, cell = ''] = location.hash.slice(1).split('/')
+  const tab = tabs.find(item => item === view) ?? 'hardforks'
+  const [network = '', key = ''] = cell.split(':')
+  return { tab, network, key }
 }
 
-function Badge({ result }: { result?: Assessment }) {
-  const state = result?.status ?? 'unknown'
-  return <span className={'badge ' + state}><b aria-hidden="true">{symbols[state]}</b> {labels[state]}
-    {result?.early && <span className="early">Early</span>}{stale(result) && <span className="early">Stale</span>}
-  </span>
+function useTheme() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => document.documentElement.classList.contains('light') ? 'light' : 'dark')
+  useEffect(() => {
+    const el = document.documentElement
+    el.classList.toggle('light', theme === 'light')
+    el.classList.toggle('dark', theme === 'dark')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f4f4f3' : '#111112')
+    try { localStorage.setItem('evm-theme', theme) } catch { /* private mode */ }
+  }, [theme])
+  return { theme, toggle: () => setTheme(t => (t === 'dark' ? 'light' : 'dark')) }
+}
+
+function Tabs({ tab, className }: { tab: Tab; className: string }) {
+  const { t } = useT()
+  return <nav aria-label={t('nav.views')} className={className}>
+    {tabs.map(x => <a key={x} href={'#' + x} aria-current={x === tab ? 'page' : undefined} className={navItem(x === tab)}>{t(`tab.${x}`)}</a>)}
+  </nav>
+}
+
+function Header({ tab }: { tab: Tab }) {
+  const { t } = useT()
+  const { theme, toggle } = useTheme()
+  return (
+    <header className="sticky top-0 z-40 border-b border-ink-800 bg-ink-900/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-12 max-w-7xl items-center gap-2 px-4 sm:px-6">
+        <a href="#hardforks" className="flex shrink-0 items-center gap-2">
+          <Mark /><span className="text-[14px] font-semibold tracking-[.01em] text-ink-100">EVM Observatory</span>
+        </a>
+        <Tabs tab={tab} className="ml-3 hidden items-center gap-0.5 md:flex" />
+        <div className="ml-auto flex shrink-0 items-center gap-1">
+          <LocaleSwitch />
+          <a href={latestPath} download className={`${iconBtn} max-[380px]:hidden`} aria-label={t('nav.download')} title={t('nav.download')}>{Icon.download}</a>
+          <button type="button" onClick={toggle} className={iconBtn} aria-label={t('nav.theme')} aria-pressed={theme === 'light'}
+            title={t('nav.theme')}>{theme === 'dark' ? Icon.moon : Icon.sun}</button>
+          <a href={repository} {...ext} className={iconBtn} aria-label={t('nav.source')} title={t('nav.source')}>{Icon.github}</a>
+        </div>
+      </div>
+      {/* Below md the tabs get their own scrollable row rather than a menu: there are only four. */}
+      <Tabs tab={tab} className="flex gap-0.5 overflow-x-auto border-t border-ink-800 px-3 py-1.5 md:hidden" />
+    </header>
+  )
 }
 
 function Detail({ network, id, result }: { network: Network; id: number; result?: Assessment }) {
+  const { t } = useT()
   const eip = eips.find(item => item.id === id)
-  return <div className="detail">
-    <div className="flex flex-wrap items-center gap-3">
-      <h3>{network.name} / EIP-{id} · {eip?.name}</h3><Badge result={result} />
-      <a className="source" href={spec(id)}>Specification ↗</a>
+  const inactive = notActivated(network, id)
+  return (
+    <div className="flex flex-col gap-3 px-4 py-4 sm:px-5">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h3 className="text-[14px] font-medium text-ink-50">EIP-{id} · {eip?.name}</h3>
+        <Status result={result} />
+        <a href={spec(id)} {...ext} className={`ml-auto text-[12px] text-ink-400 ${link}`}>{t('detail.spec')}</a>
+      </div>
+      <p className="font-mono text-[12px] text-ink-400">
+        {result?.observedAt ? t('detail.observed', { time: formatDate(result.observedAt) }) : t('detail.never')}
+        {result?.attemptedAt && t('detail.attempt', { time: formatDate(result.attemptedAt) })}
+      </p>
+      {inactive && <p className="text-[13px] text-ink-300">{t('detail.inactive', { fork: forkOf(id)?.name ?? '' })}</p>}
+      {result?.issue && !inactive && <p role="status" className="text-[13px] text-ink-300">{result.issue}</p>}
+      {!!result?.evidence.length && <div className="flex flex-col gap-2">
+        {result.evidence.map((item, index) => (
+          <details key={index} className="rounded-lg border border-ink-800 bg-ink-950/40">
+            <summary className="flex items-center gap-2 px-3 py-2 text-[13px] text-ink-200 hover:text-ink-50">
+              {Icon.chev}<span className="min-w-0 flex-1">{item.note}</span>
+              <span className="hidden font-mono text-[11px] text-ink-500 sm:inline">{item.method}</span>
+            </summary>
+            <dl className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-ink-800 px-3 py-3 font-mono text-[12px]">
+              <Row k={t('ev.method')} v={item.method} />
+              {item.endpoint && <Row k={t('ev.endpoint')} v={item.endpoint} />}
+              {item.block && <Row k={t('ev.block')} v={<><a href={`${network.explorer}/block/${item.block}`} {...ext} className={link}>{item.block} ↗</a><br /><span className="text-ink-400">{item.blockHash}</span></>} />}
+              {item.txHash && <Row k={t('ev.tx')} v={<a href={`${network.explorer}/tx/${item.txHash}`} {...ext} className={link}>{item.txHash} ↗</a>} />}
+              {item.to && <Row k={t('ev.to')} v={item.to} />}
+              {item.gasPrice && <Row k={t('ev.gas')} v={item.gasPrice} />}
+              {item.input && <Row k={t('ev.input')} v={item.input} />}
+              <Row k={t('ev.expected')} v={item.expected} />
+              <Row k={t('ev.observed')} v={item.actual} />
+              {item.source && <Row k={t('ev.source')} v={<a href={item.source} {...ext} className={link}>{t('ev.docs')}</a>} />}
+            </dl>
+          </details>
+        ))}
+      </div>}
     </div>
-    <p>{result?.observedAt ? `Last verified ${formatDate(result.observedAt)}` : 'No conclusive observation yet.'}
-      {result?.attemptedAt && ` · Last attempt ${formatDate(result.attemptedAt)}`}</p>
-    {result?.issue && <p role="status">{result.issue}</p>}
-    {result?.evidence.map((item, index) => <details key={index} className="evidence">
-      <summary>{item.note}</summary>
-      <dl>
-        <dt>Method</dt><dd><code>{item.method}</code></dd>
-        {item.endpoint && <><dt>Endpoint</dt><dd><code>{item.endpoint}</code></dd></>}
-        {item.block && <><dt>Block</dt><dd><a href={`${network.explorer}/block/${item.block}`}>{item.block} ↗</a> <code>{item.blockHash}</code></dd></>}
-        {item.txHash && <><dt>Transaction</dt><dd><a href={`${network.explorer}/tx/${item.txHash}`}>{item.txHash} ↗</a></dd></>}
-        {item.to && <><dt>To</dt><dd><code>{item.to}</code></dd></>}
-        {item.gasPrice && <><dt>Gas price</dt><dd><code>{item.gasPrice}</code></dd></>}
-        {item.input && <><dt>Input</dt><dd><code>{item.input}</code></dd></>}
-        <dt>Expected</dt><dd><code>{item.expected}</code></dd>
-        <dt>Observed</dt><dd><code>{item.actual}</code></dd>
-        {item.source && <><dt>Source</dt><dd><a href={item.source}>Official documentation ↗</a></dd></>}
-      </dl>
-    </details>)}
-  </div>
+  )
 }
 
+function Row({ k, v }: { k: string; v: React.ReactNode }) {
+  return <><dt className="mt-1.5 text-[11px] text-ink-500 first:mt-0 sm:mt-0 sm:text-[12px] sm:text-ink-400">{k}</dt><dd className="break-all text-ink-200">{v}</dd></>
+}
+
+/** One-line summary under a hardfork cell's count, most notable state first. */
+function forkSummary(t: Translate, network: Network, fork: Fork, rows: (Assessment | undefined)[]) {
+  const count = (s: StatusKey) => rows.filter(r => r?.status === s).length
+  if (rows.some(r => r?.early)) return t('sum.early')
+  if (count('modified')) return t('sum.modified')
+  if (count('unsupported')) return t('sum.unsupported', { n: count('unsupported') })
+  if (network.id === 'ethereum' && fork.date === null) return t('sum.inactive')
+  if (rows.some(r => !r || r.status === 'unknown')) return t('sum.pending')
+  if (count('partial')) return t('sum.partial', { n: count('partial') })
+  if (rows.some(r => stale(r))) return t('sum.stale')
+  return t('sum.all')
+}
+
+function Matrix({ data, tab, network: selNetwork, selKey }: { data?: Snapshot; tab: 'hardforks' | 'eips'; network: string; selKey: string }) {
+  const { t } = useT()
+  const [query, setQuery] = useState('')
+  const [env, setEnv] = useState<'All' | Network['environment']>('All')
+  const byKey = new Map(data?.assessments.map(item => [`${item.network}/${item.eip}`, item]))
+  const result = (network: Network, id: number) => byKey.get(`${network.id}/${id}`)
+  const visible = networks.filter(n => (env === 'All' || env === n.environment) &&
+    `${n.name} ${n.chainId} ${n.kind}`.toLowerCase().includes(query.trim().toLowerCase()))
+  const hardforks = tab === 'hardforks'
+  const network = networks.find(n => n.id === selNetwork)
+  const fork = hardforks ? forks.find(f => f.id === selKey) : undefined
+  const eip = !hardforks ? eips.find(e => String(e.id) === selKey) : undefined
+  const open = Boolean(network && (fork || eip))
+
+  useEffect(() => {
+    if (open) document.getElementById('detail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [open, selNetwork, selKey])
+
+  const cellLink = (n: Network, key: string) => (n.id === selNetwork && key === selKey) ? `#${tab}` : `#${tab}/${n.id}:${key}`
+  const cellCls = (active: boolean) => `flex h-full min-h-[60px] flex-col justify-center gap-0.5 px-3 py-2.5 transition-colors hover:bg-ink-800 ${active ? 'bg-ink-800 shadow-[inset_0_0_0_1px_var(--ink-400)]' : ''}`
+  const columns = hardforks ? forks.length : eips.length
+
+  return <>
+    <Panel delay={0.1} title={hardforks ? t('matrix.hardforks') : t('matrix.eips')}
+      eyebrow={t('matrix.count', { shown: visible.length, total: networks.length })}
+      right={<div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <input aria-label={t('matrix.filter')} placeholder={t('matrix.filter')} value={query} onChange={e => setQuery(e.target.value)}
+          className="h-7 min-w-0 flex-1 rounded-lg sm:w-40 sm:flex-none border border-ink-700 bg-ink-950 px-2.5 text-[13px] text-ink-100 placeholder:text-ink-500 focus:border-ink-400 focus:outline-none" />
+        <div role="radiogroup" aria-label={t('matrix.env')} className="flex gap-1">
+          {(['All', 'Mainnet', 'Testnet'] as const).map(v =>
+            <button key={v} type="button" role="radio" aria-checked={env === v} onClick={() => setEnv(v)} className={chip(env === v)}>{t(`env.${v}`)}</button>)}
+        </div>
+      </div>}>
+      <div className="hidden overflow-x-auto md:block" tabIndex={0} aria-label={t('matrix.scroll')}>
+        <table className="w-full border-separate border-spacing-0 text-left" style={{ minWidth: 200 + columns * 128 }}>
+          <thead>
+            <tr>
+              <th scope="col" className={`sticky left-0 z-10 border-r border-b border-ink-800 bg-ink-900 px-4 py-3 sm:px-5 ${label}`}>{t('matrix.network')}</th>
+              {hardforks ? forks.map(f => (
+                <th key={f.id} scope="col" className="border-b border-l border-ink-800 px-3 py-3 align-top font-normal first-of-type:border-l-0">
+                  <a href={f.source} {...ext} className="text-[13px] font-medium text-ink-100 hover:underline">{f.name}</a>
+                  <span className="mt-0.5 block font-mono text-[11px] text-ink-400">{f.date ?? t('matrix.unscheduled')}</span>
+                  <span className="block font-mono text-[11px] text-ink-500">{t('matrix.tracked', { n: forkEips(f).length, total: f.ids.length })}</span>
+                </th>
+              )) : eips.map(e => (
+                <th key={e.id} scope="col" className="border-b border-l border-ink-800 px-3 py-3 align-top font-normal">
+                  <a href={spec(e.id)} {...ext} className="font-mono text-[13px] font-medium text-ink-100 hover:underline">EIP-{e.id}</a>
+                  <span className="mt-0.5 block text-[12px] text-ink-400">{e.name}</span>
+                  <span className="block font-mono text-[10px] tracking-[.035em] text-ink-500 uppercase">{forkOf(e.id)?.name ?? ''}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {visible.map(n => (
+              <tr key={n.id} className="[&:last-child>*]:border-b-0">
+                <th scope="row" className="sticky left-0 z-10 border-r border-b border-ink-800 bg-ink-900 px-4 py-2.5 align-middle font-normal sm:px-5">
+                  <span className="block text-[13px] font-medium text-ink-100">{n.name}</span>
+                  <span className="block font-mono text-[11px] text-ink-400">{n.kind} · {n.chainId}{n.environment === 'Testnet' && ` · ${t('matrix.testnet')}`}</span>
+                </th>
+                {hardforks ? forks.map(f => {
+                  const tracked = forkEips(f)
+                  const rows = tracked.map(e => result(n, e.id))
+                  const verified = rows.filter(r => r?.status === 'supported' && !stale(r)).length
+                  const active = n.id === selNetwork && f.id === selKey
+                  return <td key={f.id} className="border-b border-l border-ink-800 p-0">
+                    {tracked.length ? <a href={cellLink(n, f.id)} aria-expanded={active} className={cellCls(active)}
+                      aria-label={t('matrix.cell', { network: n.name, fork: f.name, n: verified, total: tracked.length })}>
+                      <span className="font-mono text-[15px] text-ink-50">{verified}<span className="text-ink-500"> / {tracked.length}</span></span>
+                      <span className="text-[11px] text-ink-400">{forkSummary(t, n, f, rows)}</span>
+                    </a> : <span className="flex min-h-[60px] items-center px-3 text-[12px] text-ink-500">{t('matrix.none')}</span>}
+                  </td>
+                }) : eips.map(e => {
+                  const active = n.id === selNetwork && String(e.id) === selKey
+                  const r = result(n, e.id)
+                  const state = r?.status ?? 'unknown'
+                  return <td key={e.id} className="border-b border-l border-ink-800 p-0">
+                    <a href={cellLink(n, String(e.id))} aria-expanded={active} className={cellCls(active)}
+                      aria-label={`${n.name} EIP-${e.id}: ${t(`status.${state}`)}`}>
+                      {notActivated(n, e.id) && state === 'unknown'
+                        ? <span className="text-[13px] text-ink-500">{t('sum.inactive')}</span>
+                        : <Status result={r} />}
+                    </a>
+                  </td>
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!visible.length && <p className="px-5 py-6 text-[13px] text-ink-400">{t('matrix.empty')}</p>}
+      </div>
+      {/* Below md a 7-column table only scrolls sideways, so each network becomes a card. */}
+      <ul className="divide-y divide-ink-800 md:hidden">
+        {visible.map(n => (
+          <li key={n.id} className="px-4 py-3">
+            <p className="text-[14px] font-medium text-ink-100">{n.name}</p>
+            <p className="mb-2 font-mono text-[11px] text-ink-400">{n.kind} · {n.chainId}{n.environment === 'Testnet' && ` · ${t('matrix.testnet')}`}</p>
+            <div className="grid grid-cols-2 gap-1.5">
+              {hardforks ? forks.map(f => {
+                const tracked = forkEips(f)
+                const rows = tracked.map(e => result(n, e.id))
+                const verified = rows.filter(r => r?.status === 'supported' && !stale(r)).length
+                const active = n.id === selNetwork && f.id === selKey
+                return <a key={f.id} href={cellLink(n, f.id)} aria-expanded={active}
+                  className={`flex flex-col gap-0.5 rounded-lg border px-3 py-2 ${active ? 'border-ink-400 bg-ink-800' : 'border-ink-800 bg-ink-950/40'}`}>
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="truncate text-[12px] text-ink-300">{f.name}</span>
+                    <span className="font-mono text-[13px] text-ink-50">{verified}<span className="text-ink-500">/{tracked.length}</span></span>
+                  </span>
+                  <span className="truncate text-[11px] text-ink-400">{forkSummary(t, n, f, rows)}</span>
+                </a>
+              }) : eips.map(e => {
+                const r = result(n, e.id)
+                const active = n.id === selNetwork && String(e.id) === selKey
+                return <a key={e.id} href={cellLink(n, String(e.id))} aria-expanded={active}
+                  className={`flex flex-col gap-1 rounded-lg border px-3 py-2 ${active ? 'border-ink-400 bg-ink-800' : 'border-ink-800 bg-ink-950/40'}`}>
+                  <span className="truncate text-[12px] text-ink-300"><span className="font-mono">EIP-{e.id}</span> · {e.name}</span>
+                  {notActivated(n, e.id) && (r?.status ?? 'unknown') === 'unknown'
+                    ? <span className="text-[13px] text-ink-500">{t('sum.inactive')}</span>
+                    : <Status result={r} />}
+                </a>
+              })}
+            </div>
+          </li>
+        ))}
+        {!visible.length && <li className="px-4 py-6 text-[13px] text-ink-400">{t('matrix.empty')}</li>}
+      </ul>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink-800 px-4 py-3 sm:px-5">
+        {statuses.map(s => <StatusMark key={s} status={s} />)}
+        <span className="flex items-center gap-1.5 text-[12px] text-ink-400"><Tag>{t('tag.early')}</Tag> {t('legend.early')}</span>
+        <span className="flex items-center gap-1.5 text-[12px] text-ink-400"><Tag>{t('tag.stale')}</Tag> {t('legend.stale')}</span>
+      </div>
+    </Panel>
+
+    {open && network && <Panel id="detail" title={`${network.name} · ${fork ? fork.name : `EIP-${eip!.id}`}`}
+      eyebrow={t('detail.chain', { kind: network.kind, id: network.chainId })}
+      right={<a href={`#${tab}`} className={iconBtn} aria-label={t('detail.close')}>{Icon.close}</a>}>
+      {fork && <p className="border-b border-ink-800 px-4 py-3 text-[13px] text-ink-400 sm:px-5">
+        {t('detail.tracks', { n: forkEips(fork).length, total: fork.ids.length, fork: fork.name })}
+        {fork.ids.length > forkEips(fork).length && <> {t('detail.untracked')} <span className="font-mono text-[12px]">{fork.ids.filter(id => !forkEips(fork).some(e => e.id === id)).map((id, i) => <span key={id} className="whitespace-nowrap">{i ? ', ' : ''}EIP-{id}</span>)}</span></>}
+      </p>}
+      <div className="divide-y divide-ink-800">
+        {(fork ? forkEips(fork) : [eip!]).map(e => <Detail key={e.id} network={network} id={e.id} result={result(network, e.id)} />)}
+      </div>
+      <p className="border-t border-ink-800 px-4 py-2.5 text-[11px] text-ink-500 sm:px-5">{t('detail.rawNote')}</p>
+    </Panel>}
+  </>
+}
+
+function Changes({ data }: { data: Snapshot }) {
+  const { t } = useT()
+  const events = [...data.history].reverse()
+  return <Panel delay={0.1} title={t('changes.title')} eyebrow={t('changes.count', { n: events.length })}>
+    {!events.length && <p className="px-5 py-6 text-[13px] text-ink-400">{t('changes.empty')}</p>}
+    <ol className="divide-y divide-ink-800">
+      {events.map((event, index) => (
+        <li key={index} className="grid grid-cols-1 gap-x-4 gap-y-1 px-4 py-2.5 sm:grid-cols-[150px_minmax(0,1fr)_auto_auto] sm:items-center sm:px-5">
+          <time className="font-mono text-[12px] text-ink-400">{formatDate(event.time)}</time>
+          <a href={`#eips/${event.network}:${event.eip}`} className="text-[13px] text-ink-100 hover:underline">
+            {networks.find(n => n.id === event.network)?.name ?? event.network} <span className="font-mono text-ink-400">· EIP-{event.eip}</span>
+          </a>
+          <span className="flex items-center gap-2"><StatusMark status={event.from} /><span className="text-ink-500">→</span><StatusMark status={event.to} />{event.early && <Tag>{t('tag.early')}</Tag>}</span>
+          <a href={`${base}data/snapshots/${event.snapshot}.json`} {...ext} className={`font-mono text-[12px] text-ink-400 ${link}`}>{t('changes.snapshot')}</a>
+        </li>
+      ))}
+    </ol>
+  </Panel>
+}
+
+const sections = ['probes', 'logs', 'status', 'stale', 'fork', 'early'] as const
+
 function Methodology() {
-  return <div className="method">
-    <h2>Verification methodology</h2>
-    <h3>Read-only RPC probes</h3>
-    <p>The scanner checks chain identity, pins a block and rechecks its hash after running the probes. Ethereum uses the finalized block when available. Other networks use a 32-block observation depth. Opcode and precompile probes compare exact return data against a control. Native transfer logs are checked against canonical receipts.</p>
-    <h3>Status and coverage</h3>
-    <p>Verified means the tracked vectors passed. Partial means a subset of behavior has evidence. Modified identifies a verified deviation. Unsupported requires corroborating negative results across two endpoint hosts. Unknown covers missing evidence, provider errors and conflicting observations. A failed rerun preserves the last conclusive evidence, which is marked stale after 72 hours.</p>
-    <h3>Fork coverage and early adoption</h3>
-    <p>The numerator counts verified EIPs, and the denominator counts catalogued EIPs with probes. Each fork header shows its source list size. Early adoption requires a dated or genesis-linked source and a live observation. Preview fork membership can change.</p>
-    <a className="source" href={repository + '/blob/main/README.md'}>Reproduce a scan ↗</a>
-  </div>
+  const { t } = useT()
+  return <>
+    <div className="grid gap-4 md:grid-cols-2">
+      {sections.map((s, i) => (
+        <Panel key={s} title={t(`m.${s}.t`)} eyebrow={String(i + 1).padStart(2, '0')} delay={0.05 * i}>
+          <p className="px-4 py-4 text-[13px] leading-relaxed text-ink-300 sm:px-5">{t(`m.${s}.b`)}</p>
+        </Panel>
+      ))}
+    </div>
+    <p className="text-[13px] text-ink-400">{t('m.repro.pre')} <code className="font-mono text-ink-200">eth_call</code> {t('m.repro.post')} <a href={repository + '#interpret-and-reproduce-the-evidence'} {...ext} className={link}>README</a>.</p>
+  </>
 }
 
 function App() {
+  const { t } = useT()
   const [data, setData] = useState<Snapshot>()
   const [error, setError] = useState(false)
   const [route, setRoute] = useState(readLocation)
-  const [query, setQuery] = useState('')
-  const [environment, setEnvironment] = useState('All networks')
-  const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('evm-theme')
-    if (saved === 'dark' || saved === 'light') return saved
-    return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-  })
 
   useEffect(() => {
-    fetch(latestPath).then(response => {
-      if (!response.ok) throw new Error('Snapshot unavailable')
-      return response.json()
-    }).then(value => setData(snapshot.parse(value))).catch(() => setError(true))
+    fetch(latestPath).then(r => { if (!r.ok) throw new Error('Snapshot unavailable'); return r.json() })
+      .then(value => setData(snapshot.parse(value))).catch(() => setError(true))
     const change = () => setRoute(readLocation())
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('evm-theme', theme)
-  }, [theme])
 
-  const byKey = new Map(data?.assessments.map(item => [`${item.network}/${item.eip}`, item]))
-  const result = (network: Network, id: number) => byKey.get(`${network.id}/${id}`)
-  const visible = networks.filter(network =>
-    (environment === 'All networks' || environment === network.environment) &&
-    `${network.name} ${network.chainId} ${network.kind}`.toLowerCase().includes(query.trim().toLowerCase()))
-  const verified = data?.assessments.filter(item => item.status === 'supported' && !stale(item)).length ?? 0
-  const prefix = '#' + route.tab.toLowerCase()
-  const matrix = route.tab === 'Hardforks' || route.tab === 'EIPs'
+  const { tab } = route
+  const live = data?.assessments.filter(a => a.network !== 'ethereum' || !unscheduled(a.eip)) ?? []
+  const verified = live.filter(a => a.status === 'supported' && !stale(a)).length
 
   return <>
-    <header className="top"><div className="frame flex items-center justify-between gap-4">
-      <a className="brand" href="#hardforks"><span aria-hidden="true" className="mark">⌖</span> EVM Observatory</a>
-      <div className="flex items-center gap-4">
-        <a href={repository}>GitHub ↗</a>
-        <button className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Use light mode' : 'Use dark mode'}>{theme === 'dark' ? '☼' : '◐'}</button>
-      </div>
-    </div></header>
-    <main className="frame">
-      <section className="hero">
-        <span className="eyebrow">ETHEREUM PROTOCOL TRACKER</span>
-        <h1>EVM Observatory</h1>
-        <p>Track how EVM networks adopt Ethereum hardforks and EIPs, with evidence from live RPCs.</p>
-        <div className="metrics grid grid-cols-2 md:grid-cols-4">
-          <div><span>NETWORKS</span><strong>{networks.length}</strong><small>{networks.filter(n => n.environment === 'Mainnet').length} mainnets</small></div>
-          <div><span>TRACKED EIPs</span><strong>{eips.length}</strong><small>{forks.length} fork groups</small></div>
-          <div><span>VERIFIED CELLS</span><strong>{verified}</strong><small>Within the last 72 hours</small></div>
-          <div><span>LAST SCAN</span><strong className="scan-time">{data?.generatedAt ? formatDate(data.generatedAt) : 'Pending'}</strong><small>Daily RPC refresh</small></div>
-        </div>
-      </section>
+    <div aria-hidden className="bg-grid pointer-events-none fixed inset-0 -z-10" />
+    <Header tab={tab} />
+    <main className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
+      <PageHead title={t(`head.${tab}.title`)} lead={t(`head.${tab}.lead`)} status={
+        <p className={`flex items-center gap-2 ${label}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${data ? 'bg-ink-100' : 'bg-ink-600'}`} />
+          {error ? t('scan.failed') : data?.generatedAt ? t('scan.at', { time: formatDate(data.generatedAt) }) : t('scan.loading')}
+        </p>} />
 
-      <nav className="tabs" aria-label="Observatory views">{tabs.map(tab =>
-        <a key={tab} href={'#' + tab.toLowerCase()} aria-current={route.tab === tab ? 'page' : undefined}>{tab}</a>
-      )}<a className="export" href={latestPath} download>Download JSON ↓</a></nav>
-
-      {error && <p role="alert">The latest snapshot could not be loaded. <button onClick={() => location.reload()}>Retry</button></p>}
-      {!data && !error && <p role="status">Loading the latest snapshot…</p>}
-      {matrix && <>
-        <div className="toolbar flex flex-wrap items-end justify-between gap-4">
-          <div><h2>{route.tab === 'Hardforks' ? 'Hardfork coverage' : 'EIP support matrix'}</h2>
-            <p>{route.tab === 'Hardforks' ? 'Verified / tracked EIPs · select a cell to see coverage and evidence.' : 'Select a cell for block, probe and source evidence.'}</p></div>
-          <div className="flex flex-wrap gap-2">
-            <input aria-label="Filter networks" placeholder="Filter networks…" value={query} onChange={e => setQuery(e.target.value)} />
-            <select aria-label="Network environment" value={environment} onChange={e => setEnvironment(e.target.value)}>
-              {['All networks', 'Mainnet', 'Testnet'].map(value => <option key={value}>{value}</option>)}
-            </select>
-          </div>
-        </div>
-        <div className="table-wrap" tabIndex={0} aria-label="Scrollable protocol matrix">
-          <table>
-            <thead><tr><th scope="col">Network</th>
-              {route.tab === 'Hardforks' ? forks.map(fork =>
-                <th scope="col" key={fork.id}><a href={fork.source}>{fork.name} ↗</a><small>{fork.ids.length} listed · {fork.date ?? 'Preview'}</small></th>
-              ) : eips.map(eip => <th scope="col" key={eip.id}><a href={spec(eip.id)}>EIP-{eip.id} ↗</a><small>{eip.name}</small></th>)}
-            </tr></thead>
-            <tbody>{visible.map(network => {
-              const selected = route.cell.startsWith(network.id + ':') ? route.cell.split(':')[1] : ''
-              const fork = forks.find(item => item.id === selected)
-              const detail = fork ? eips.filter(eip => (fork.ids as readonly number[]).includes(eip.id)) : eips.filter(eip => String(eip.id) === selected)
-              return <Fragment key={network.id}>
-                <tr><th scope="row"><span>{network.name}</span><small>{network.kind} · {network.environment} · {network.chainId}</small></th>
-                  {route.tab === 'Hardforks' ? forks.map(f => {
-                    const tracked = eips.filter(eip => (f.ids as readonly number[]).includes(eip.id))
-                    const rows = tracked.map(eip => result(network, eip.id))
-                    const count = rows.filter(item => item?.status === 'supported' && !stale(item)).length
-                    const link = `${prefix}/${network.id}:${f.id}`
-                    return <td key={f.id}><a className="cell" href={selected === f.id ? prefix : link} aria-expanded={selected === f.id}>
-                      {tracked.length ? <><strong>{count}</strong><span> / {tracked.length}</span>
-                        <small>{rows.some(item => item?.early) ? 'Early adoption' : rows.some(item => item?.status === 'modified') ? 'Modified behavior' : rows.some(item => !item || item.status === 'unknown') ? 'Evidence pending' : 'View evidence'}</small></> : <span>Untracked</span>}
-                    </a></td>
-                  }) : eips.map(eip => <td key={eip.id}><a className="cell" aria-label={`${network.name} EIP-${eip.id}: ${labels[result(network, eip.id)?.status ?? 'unknown']}`} aria-expanded={selected === String(eip.id)} href={selected === String(eip.id) ? prefix : `${prefix}/${network.id}:${eip.id}`}><Badge result={result(network, eip.id)} /></a></td>)}
-                </tr>
-                {selected && <tr className="expanded"><td colSpan={route.tab === 'Hardforks' ? forks.length + 1 : eips.length + 1}>
-                  {fork && <p className="coverage">{fork.name} · Tracked {detail.length} of {fork.ids.length} listed EIPs. {fork.ids.length > detail.length && `Untracked: ${fork.ids.filter(id => !detail.some(eip => eip.id === id)).map(id => 'EIP-' + id).join(', ')}.`}</p>}
-                  {detail.map(eip => <Detail key={eip.id} network={network} id={eip.id} result={result(network, eip.id)} />)}
-                </td></tr>}
-              </Fragment>
-            })}</tbody>
-          </table>
-          {!visible.length && <p className="empty">No networks match these filters.</p>}
-        </div>
-        <div className="legend">{Object.entries(labels).map(([key, value]) => <span key={key} className={'badge ' + key}>{symbols[key as Status]} {value}</span>)}<span className="early">Early</span><span className="early">Stale</span></div>
-      </>}
-
-      {route.tab === 'Changes' && <div className="method"><h2>Change history</h2>
-        {data && !data.history.length && <p>No status changes recorded yet.</p>}
-        {data && [...data.history].reverse().map((event, index) =>
-          <article className="event" key={index}>
-            <time>{formatDate(event.time)}</time>
-            <a href={`#eips/${event.network}:${event.eip}`}>{networks.find(n => n.id === event.network)?.name} · EIP-{event.eip}</a>
-            <span>{labels[event.from]} → {labels[event.to]} {event.early && '· Early adoption'}</span>
-            <a href={`${base}data/snapshots/${event.snapshot}.json`}>Evidence snapshot ↗</a>
-          </article>)}
+      {error && <div role="alert" className="flex items-center gap-3 rounded-xl border border-ink-700 bg-ink-900 px-4 py-3 text-[13px] text-ink-200">
+        {t('error.load')}
+        <button type="button" onClick={() => location.reload()} className={chip(false)}>{t('error.retry')}</button>
       </div>}
-      {route.tab === 'Methodology' && <Methodology />}
+
+      {(tab === 'hardforks' || tab === 'eips') && <>
+        <section className="animate-rise grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink-800 bg-ink-800 md:grid-cols-4 [&>*]:bg-ink-900">
+          <Stat name={t('stat.networks')} value={networks.length} sub={t('stat.networks.sub', { main: networks.filter(n => n.environment === 'Mainnet').length, test: networks.filter(n => n.environment === 'Testnet').length })} />
+          <Stat name={t('stat.eips')} value={eips.length} sub={t('stat.eips.sub', { n: new Set(eips.map(e => forkOf(e.id)?.id)).size })} />
+          <Stat name={t('stat.verified')} value={data ? <>{verified}<span className="text-ink-500"> / {live.length}</span></> : '—'} sub={t('stat.verified.sub')} />
+          <Stat name={t('stat.changes')} value={data ? data.history.length : '—'} sub={t('stat.changes.sub')} />
+        </section>
+        <Matrix data={data} tab={tab} network={route.network} selKey={route.key} />
+      </>}
+      {tab === 'changes' && data && <Changes data={data} />}
+      {tab === 'methodology' && <Methodology />}
     </main>
-    <footer className="frame footer"><span>EVM Observatory</span><a href={repository}>Open source ↗</a></footer>
+    <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-ink-800 px-4 py-5 font-mono text-[11px] text-ink-400 sm:px-6">
+      <span>{t('footer.tagline')}</span>
+      <a href={repository} {...ext} className={link}>{t('footer.source')}</a>
+    </footer>
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<I18nProvider><App /></I18nProvider>)

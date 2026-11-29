@@ -18,15 +18,15 @@ export const networks: readonly Network[] = [
   { id: 'optimism', name: 'OP Mainnet', chainId: 10, environment: 'Mainnet', kind: 'OP Stack', explorer: 'https://optimistic.etherscan.io', endpoints: ['https://mainnet.optimism.io', 'https://optimism-rpc.publicnode.com'] },
   { id: 'polygon', name: 'Polygon PoS', chainId: 137, environment: 'Mainnet', kind: 'Sidechain', explorer: 'https://polygonscan.com', endpoints: ['https://polygon-bor-rpc.publicnode.com', 'https://polygon.drpc.org'] },
   { id: 'arc', name: 'Arc', chainId: 5042, environment: 'Mainnet', kind: 'EVM L1', explorer: 'https://arcexplorer.io', endpoints: ['https://rpc.mainnet.arc.io', 'https://arc-rpc.publicnode.com', 'https://arc.nodely.dev'] },
-  { id: 'injective', name: 'Injective', chainId: 1776, environment: 'Mainnet', kind: 'EVM L1', explorer: 'https://blockscout.injective.network', endpoints: ['https://sentry.evm-rpc.injective.network', 'https://injective-evm-rpc.publicnode.com'] },
+  { id: 'injective', name: 'Injective', chainId: 1776, environment: 'Mainnet', kind: 'Cosmos SDK L1', explorer: 'https://blockscout.injective.network', endpoints: ['https://sentry.evm-rpc.injective.network', 'https://injective-evm-rpc.publicnode.com'] },
   { id: 'arc-testnet', name: 'Arc Testnet', chainId: 5042002, environment: 'Testnet', kind: 'EVM L1', explorer: 'https://explorer.testnet.arc.io', endpoints: ['https://rpc.testnet.arc.io', 'https://arc-testnet.drpc.org'] },
 ]
 
 export const forks = [
   { id: 'london', name: 'London', date: '2021-08-05', ids: [1559, 3198, 3529, 3541, 3554], source: 'https://blog.ethereum.org/2021/07/15/london-mainnet-announcement' },
   { id: 'shanghai', name: 'Shanghai', date: '2023-04-12', ids: [3651, 3855, 3860, 4895, 6049], source: 'https://steel.ethereum.foundation/docs/execution-specs/specs/reference/src/ethereum/forks/shanghai/index.html' },
-  { id: 'cancun', name: 'Cancun', date: '2024-03-13', ids: [1153, 4788, 4844, 5656, 6780, 7044, 7045, 7514, 7516, 7568], source: 'https://eips.ethereum.org/EIPS/eip-7569' },
-  { id: 'pectra', name: 'Pectra', date: '2025-05-07', ids: [2537, 2935, 6110, 7002, 7251, 7549, 7569, 7623, 7685, 7691, 7702], source: 'https://eips.ethereum.org/EIPS/eip-7600' },
+  { id: 'cancun', name: 'Cancun', date: '2024-03-13', ids: [1153, 4788, 4844, 5656, 6780, 7044, 7045, 7514, 7516], source: 'https://eips.ethereum.org/EIPS/eip-7569' },
+  { id: 'pectra', name: 'Pectra', date: '2025-05-07', ids: [2537, 2935, 6110, 7002, 7251, 7549, 7623, 7685, 7691, 7702, 7840], source: 'https://eips.ethereum.org/EIPS/eip-7600' },
   { id: 'fusaka', name: 'Fusaka', date: '2025-12-03', ids: [7594, 7642, 7823, 7825, 7883, 7892, 7910, 7917, 7918, 7934, 7935, 7939, 7951], source: 'https://eips.ethereum.org/EIPS/eip-7607' },
   { id: 'glamsterdam', name: 'Glamsterdam', date: null, ids: [2780, 7688, 7708, 7732, 7778, 7843, 7928, 7954, 7976, 7981, 7997, 8024], source: 'https://blog.ethereum.org/2026/09/17/glamsterdam-testnet-announcement' },
 ] as const
@@ -36,7 +36,7 @@ export const eips = [
   { id: 3855, name: 'PUSH0', category: 'Opcode' },
   { id: 1153, name: 'Transient storage', category: 'Opcode' },
   { id: 5656, name: 'MCOPY', category: 'Opcode' },
-  { id: 2537, name: 'BLS12-381 G1 addition', category: 'Precompile' },
+  { id: 2537, name: 'BLS12-381 precompiles', category: 'Precompile' },
   { id: 7939, name: 'Count leading zeros', category: 'Opcode' },
   { id: 7951, name: 'P-256 verification', category: 'Precompile' },
   { id: 7708, name: 'Native transfer logs', category: 'Receipt logs' },

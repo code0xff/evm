@@ -2,6 +2,13 @@
   "name": "evm-observatory",
   "version": "0.1.0",
   "private": true,
+  "description": "Tracks Ethereum hardfork and EIP adoption across EVM networks with reproducible RPC evidence.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/code0xff/evm-observatory.git"
+  },
+  "homepage": "https://code0xff.github.io/evm-observatory/",
   "type": "module",
   "engines": {
     "node": ">=24"

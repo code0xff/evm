@@ -41,3 +41,7 @@ Set **Settings → Pages → Build and deployment → Source** to **GitHub Actio
 ## Contribute
 
 Add public, credential-free RPCs in `src/catalog.ts`. Document fork membership, chain IDs and sources when editing the catalog. Add deterministic vectors in `scripts/probes.ts` and verify the positive and negative cases against Foundry. Include official sources for reviewed differences and activation claims.
+
+## License
+
+[Apache 2.0](LICENSE). The bundled Pretendard and JetBrains Mono fonts are distributed under the SIL Open Font License; see `src/assets/fonts/OFL-*.txt`.
