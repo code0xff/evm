@@ -73,7 +73,7 @@ export function cases(eip: number, header?: ProbeHeader): Case[] {
       const identity = `0x${'00'.repeat(128)}` as Hex
       return [{ name: 'BLS12-381 G1 infinity plus infinity', control: { data: '0x60806000f3' },
         probe: { to: '0x000000000000000000000000000000000000000b', data: `0x${'00'.repeat(256)}` },
-        expected: identity }]
+        expected: identity, emptyIsAbsent: true }]
     }
     case 7939: return [
       check('CLZ of zero', '60001e', 256n),
