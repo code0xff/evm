@@ -1,0 +1,2598 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-29T04:57:29.118Z",
+  "revision": "a082cf94e0620b1bdc4ec80343e2406c4f9888a5",
+  "assessments": [
+    {
+      "network": "ethereum",
+      "eip": 3198,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x52836ee",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000052836ee",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000052836ee",
+          "note": "BASEFEE equals pinned block header · pass"
+        }
+      ]
+    },
+    {
+      "network": "ethereum",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "ethereum",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "ethereum",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "ethereum",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "ethereum",
+      "eip": 7939,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "note": "CLZ of zero · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "note": "CLZ of one · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "CLZ of a word with the high bit set · pass"
+        }
+      ]
+    },
+    {
+      "network": "ethereum",
+      "eip": 7951,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "note": "Valid P-256 signature · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://ethereum-rpc.publicnode.com",
+          "block": "26518571",
+          "blockHash": "0xc4c0c1a50e71d967e15c2bc12807fe163884d2e562898001bcf24cc5ab2791cc",
+          "genesisHash": "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "note": "P-256 accepts a 6,900-gas stipend · pass"
+        }
+      ]
+    },
+    {
+      "network": "ethereum",
+      "eip": 7708,
+      "status": "unknown",
+      "observedAt": null,
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": "No matching system transfer in the sampled 64 blocks.",
+      "early": false,
+      "evidence": []
+    },
+    {
+      "network": "base",
+      "eip": 3198,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x4c4b40",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000004c4b40",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000004c4b40",
+          "note": "BASEFEE equals pinned block header · pass"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "eip": 7939,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "note": "CLZ of zero · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "note": "CLZ of one · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "CLZ of a word with the high bit set · pass"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "eip": 7951,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "note": "Valid P-256 signature · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.base.org",
+          "block": "63689337",
+          "blockHash": "0xac5ed2f59382636642b673811fce632740dcb67e3d26185d602121052972eb43",
+          "genesisHash": "0xf712aa9241cc24369b143cf6dce85f0902a9731e70d66818a3a5845b296c73dd",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "note": "P-256 accepts a 6,900-gas stipend · pass"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "eip": 7708,
+      "status": "unknown",
+      "observedAt": null,
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": "No matching system transfer in the sampled 64 blocks.",
+      "early": false,
+      "evidence": []
+    },
+    {
+      "network": "arbitrum",
+      "eip": 3198,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x1312d00",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000001312d00",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000001312d00",
+          "note": "BASEFEE equals pinned block header · pass"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "eip": 7939,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "note": "CLZ of zero · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "note": "CLZ of one · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "CLZ of a word with the high bit set · pass"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "eip": 7951,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "note": "Valid P-256 signature · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://arb1.arbitrum.io/rpc",
+          "block": "528462518",
+          "blockHash": "0x9d6c8cb91227fd01868730d37ee29113b0b5d3441cb0f2f6a1954cb89d40e8fa",
+          "genesisHash": "0x7ee576b35482195fc49205cec9af72ce14f003b9ae69f6ba0faef4514be8b442",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "note": "P-256 accepts a 6,900-gas stipend · pass"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "eip": 7708,
+      "status": "unknown",
+      "observedAt": null,
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": "No matching system transfer in the sampled 64 blocks.",
+      "early": false,
+      "evidence": []
+    },
+    {
+      "network": "optimism",
+      "eip": 3198,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x3eb6",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000003eb6",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000003eb6",
+          "note": "BASEFEE equals pinned block header · pass"
+        }
+      ]
+    },
+    {
+      "network": "optimism",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "optimism",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "optimism",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "optimism",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "optimism",
+      "eip": 7939,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "note": "CLZ of zero · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "note": "CLZ of one · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "CLZ of a word with the high bit set · pass"
+        }
+      ]
+    },
+    {
+      "network": "optimism",
+      "eip": 7951,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "note": "Valid P-256 signature · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://mainnet.optimism.io",
+          "block": "160164704",
+          "blockHash": "0xf9a4e32a955f02ab6d5521284cd7320533d9911b23adef8a947977ec23ef888a",
+          "genesisHash": "0x7ca38a1916c42007829c55e69d3e9a73265554b586a499015373241b8a3fa48b",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "note": "P-256 accepts a 6,900-gas stipend · pass"
+        }
+      ]
+    },
+    {
+      "network": "optimism",
+      "eip": 7708,
+      "status": "unknown",
+      "observedAt": null,
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": "No matching system transfer in the sampled 64 blocks.",
+      "early": false,
+      "evidence": []
+    },
+    {
+      "network": "polygon",
+      "eip": 3198,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x395500277b",
+          "expected": "0x000000000000000000000000000000000000000000000000000000395500277b",
+          "actual": "0x000000000000000000000000000000000000000000000000000000395500277b",
+          "note": "BASEFEE equals pinned block header · pass"
+        }
+      ]
+    },
+    {
+      "network": "polygon",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "polygon",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "polygon",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "polygon",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "polygon",
+      "eip": 7939,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "note": "CLZ of zero · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "note": "CLZ of one · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "CLZ of a word with the high bit set · pass"
+        }
+      ]
+    },
+    {
+      "network": "polygon",
+      "eip": 7951,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "note": "Valid P-256 signature · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://polygon-bor-rpc.publicnode.com",
+          "block": "98148481",
+          "blockHash": "0x539267b4750565dfbd168c2e5a8443e3a1e8dec365520572f138bf09f15fedb0",
+          "genesisHash": "0xa9c28ce2141b56c474f1dc504bee9b01eb1bd7d1a507580d5519d4437a97de1b",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "note": "P-256 accepts a 6,900-gas stipend · pass"
+        }
+      ]
+    },
+    {
+      "network": "polygon",
+      "eip": 7708,
+      "status": "unknown",
+      "observedAt": null,
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": "No matching system transfer in the sampled 64 blocks.",
+      "early": false,
+      "evidence": []
+    },
+    {
+      "network": "arc",
+      "eip": 3198,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x4a817c800",
+          "expected": "0x00000000000000000000000000000000000000000000000000000004a817c800",
+          "actual": "0x00000000000000000000000000000000000000000000000000000004a817c800",
+          "note": "BASEFEE equals pinned block header · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc",
+      "eip": 7939,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "note": "CLZ of zero · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "note": "CLZ of one · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "CLZ of a word with the high bit set · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc",
+      "eip": 7951,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "note": "Valid P-256 signature · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.mainnet.arc.io",
+          "block": "33703315",
+          "blockHash": "0x7ec26b4ef4c51a802978a63cd442112a392e547228c7d27981bcefd76597de75",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "note": "P-256 accepts a 6,900-gas stipend · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc",
+      "eip": 7708,
+      "status": "modified",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": true,
+      "evidence": [
+        {
+          "method": "eth_getTransactionReceipt",
+          "endpoint": "https://arc-rpc.publicnode.com",
+          "block": "33703257",
+          "blockHash": "0x122ecbbbce72d5e7d9d3d85c2d32c91c9f14da3598d3fb589425a7bff2119a39",
+          "genesisHash": "0x09944e07412986bb417fd0006c89ffb71ee523d68ce2017ec2dabc944c42edad",
+          "txHash": "0x350274d48efb86fbd413f4c7188a60da9779c3ebda69d85327e9a2d8f627901c",
+          "to": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "expected": "System emitter Transfer with 3 topics and nonzero amount",
+          "actual": "{\"emitter\":\"0xfffffffffffffffffffffffffffffffffffffffe\",\"topics\":[\"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef\",\"0x0000000000000000000000008366a39cc670b4001a1121b8f6a443a643e40951\",\"0x0000000000000000000000009dbda3d64f79ff21fe73ea3c511b9f4e0b30c82d\"],\"amount\":\"114051934513995420438\"}",
+          "note": "Native transfer log observed in a canonical receipt"
+        },
+        {
+          "method": "source_review",
+          "source": "https://www.arc.io/blog/indexing-and-simulating-arc-correctly",
+          "expected": "Ethereum native asset: ETH",
+          "actual": "Arc native asset: USDC; ERC-20 interface can emit a second Transfer",
+          "note": "Arc documents mainnet adoption from genesis and testnet adoption from Zero5."
+        },
+        {
+          "method": "source_review",
+          "source": "https://www.arc.io/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+          "expected": "Ethereum mainnet activation of EIP-7708",
+          "actual": "Arc public mainnet launched 2026-09-16",
+          "note": "Dated adoption evidence for Arc mainnet"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 3198,
+      "status": "unknown",
+      "observedAt": null,
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": "RPC response did not establish protocol behavior.",
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x9896800",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000009896800",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BASEFEE equals pinned block header · difference"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x9896800",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000009896800",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BASEFEE equals pinned block header · difference"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 7939,
+      "status": "unsupported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "Invalid opcode",
+          "note": "CLZ of zero · negative"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "Invalid opcode",
+          "note": "CLZ of one · negative"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "Invalid opcode",
+          "note": "CLZ of a word with the high bit set · negative"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "Invalid opcode",
+          "note": "CLZ of zero · negative"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "Invalid opcode",
+          "note": "CLZ of one · negative"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "Invalid opcode",
+          "note": "CLZ of a word with the high bit set · negative"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 7951,
+      "status": "unsupported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x",
+          "note": "Valid P-256 signature · negative"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://sentry.evm-rpc.injective.network",
+          "block": "193802514",
+          "blockHash": "0xfe25d45a4b81f41eba0a0028d2c846c4408bc40b0fdd730a0e7a2ba250b8392b",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 accepts a 6,900-gas stipend · difference"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x",
+          "note": "Valid P-256 signature · negative"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://injective-evm-rpc.publicnode.com",
+          "block": "193802526",
+          "blockHash": "0x9bd201a381bc0e4d516a5c88f40c86473efbfd4b43afb49d25ff07976ea131b1",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 accepts a 6,900-gas stipend · difference"
+        }
+      ]
+    },
+    {
+      "network": "injective",
+      "eip": 7708,
+      "status": "unknown",
+      "observedAt": null,
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": "No matching system transfer in the sampled 64 blocks.",
+      "early": false,
+      "evidence": []
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 3198,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x4860005260206000f3",
+          "gasPrice": "0x4a817c800",
+          "expected": "0x00000000000000000000000000000000000000000000000000000004a817c800",
+          "actual": "0x00000000000000000000000000000000000000000000000000000004a817c800",
+          "note": "BASEFEE equals pinned block header · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 3855,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x5f60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "PUSH0 returns a zero word · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 1153,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x602a5c60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "TLOAD of an unset slot · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x602a60015d60015c60005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "TSTORE then TLOAD the same slot · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 5656,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x602a6000526020600060205e60205160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000002a",
+          "note": "MCOPY copies a word to a disjoint region · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x61abcd6000526002601e601f5e60005160005260206000f3",
+          "expected": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "actual": "0x000000000000000000000000000000000000000000000000000000000000abab",
+          "note": "MCOPY handles overlapping regions · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 2537,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "to": "0x000000000000000000000000000000000000000b",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "note": "BLS12-381 G1 infinity plus infinity · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 7939,
+      "status": "supported",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x60001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000100",
+          "note": "CLZ of zero · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x60011e60005260206000f3",
+          "expected": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "actual": "0x00000000000000000000000000000000000000000000000000000000000000ff",
+          "note": "CLZ of one · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x7f80000000000000000000000000000000000000000000000000000000000000001e60005260206000f3",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "CLZ of a word with the high bit set · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 7951,
+      "status": "partial",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "note": "Valid P-256 signature · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x01",
+          "to": "0x0000000000000000000000000000000000000100",
+          "expected": "0x",
+          "actual": "0x",
+          "note": "Short P-256 input returns no data · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x60a060206000396020600060a06000610100610d7afa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "note": "P-256 rejects a 3,450-gas stipend · pass"
+        },
+        {
+          "method": "eth_call",
+          "endpoint": "https://rpc.testnet.arc.io",
+          "block": "74663041",
+          "blockHash": "0x98fb2ab7cb1556e580fc6247ddb236f7cd515a4de1d68536cb8b616ae3552964",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "input": "0x60a060206000396020600060a06000610100611af4fa503d60005260206000f300000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+          "expected": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000020",
+          "note": "P-256 accepts a 6,900-gas stipend · pass"
+        }
+      ]
+    },
+    {
+      "network": "arc-testnet",
+      "eip": 7708,
+      "status": "modified",
+      "observedAt": "2026-11-29T04:57:29.118Z",
+      "attemptedAt": "2026-11-29T04:57:29.118Z",
+      "issue": null,
+      "early": false,
+      "evidence": [
+        {
+          "method": "eth_getTransactionReceipt",
+          "endpoint": "https://arc-testnet.drpc.org",
+          "block": "74662982",
+          "blockHash": "0xb3312a00ada140ffccf24ff87489dd091ad2786e737f5bb4a012e0a393f00c1f",
+          "genesisHash": "0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f",
+          "txHash": "0xd662b66ecb013c10170101be09c175c545d0c05331ed524a19db75b83af63744",
+          "to": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "expected": "System emitter Transfer with 3 topics and nonzero amount",
+          "actual": "{\"emitter\":\"0xfffffffffffffffffffffffffffffffffffffffe\",\"topics\":[\"0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef\",\"0x000000000000000000000000038b116d8c2572a062937ab417715c1640a76f79\",\"0x0000000000000000000000005794a8284a29493871fbfa3c4f343d42001424d6\"],\"amount\":\"4037581000000000000\"}",
+          "note": "Native transfer log observed in a canonical receipt"
+        },
+        {
+          "method": "source_review",
+          "source": "https://www.arc.io/blog/indexing-and-simulating-arc-correctly",
+          "expected": "Ethereum native asset: ETH",
+          "actual": "Arc native asset: USDC; ERC-20 interface can emit a second Transfer",
+          "note": "Arc documents mainnet adoption from genesis and testnet adoption from Zero5."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "ethereum",
+      "eip": 3198,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "ethereum",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "ethereum",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "ethereum",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "ethereum",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "ethereum",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "ethereum",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "base",
+      "eip": 3198,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "base",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "base",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "base",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "base",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "base",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "base",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arbitrum",
+      "eip": 3198,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arbitrum",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arbitrum",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arbitrum",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arbitrum",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arbitrum",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arbitrum",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "optimism",
+      "eip": 3198,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "optimism",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "optimism",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "optimism",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "optimism",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "optimism",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "optimism",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "polygon",
+      "eip": 3198,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "polygon",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "polygon",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "polygon",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "polygon",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "polygon",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "polygon",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 3198,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc",
+      "eip": 7708,
+      "from": "unknown",
+      "to": "modified",
+      "early": true,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 3198,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T01:47:13.480Z",
+      "network": "arc-testnet",
+      "eip": 7708,
+      "from": "unknown",
+      "to": "modified",
+      "early": false,
+      "snapshot": "2026-11-29T01-47-13-480Z"
+    },
+    {
+      "time": "2026-11-29T04:57:29.118Z",
+      "network": "injective",
+      "eip": 3855,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T04-57-29-118Z"
+    },
+    {
+      "time": "2026-11-29T04:57:29.118Z",
+      "network": "injective",
+      "eip": 1153,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T04-57-29-118Z"
+    },
+    {
+      "time": "2026-11-29T04:57:29.118Z",
+      "network": "injective",
+      "eip": 5656,
+      "from": "unknown",
+      "to": "supported",
+      "early": false,
+      "snapshot": "2026-11-29T04-57-29-118Z"
+    },
+    {
+      "time": "2026-11-29T04:57:29.118Z",
+      "network": "injective",
+      "eip": 2537,
+      "from": "unknown",
+      "to": "partial",
+      "early": false,
+      "snapshot": "2026-11-29T04-57-29-118Z"
+    },
+    {
+      "time": "2026-11-29T04:57:29.118Z",
+      "network": "injective",
+      "eip": 7939,
+      "from": "unknown",
+      "to": "unsupported",
+      "early": false,
+      "snapshot": "2026-11-29T04-57-29-118Z"
+    },
+    {
+      "time": "2026-11-29T04:57:29.118Z",
+      "network": "injective",
+      "eip": 7951,
+      "from": "unknown",
+      "to": "unsupported",
+      "early": false,
+      "snapshot": "2026-11-29T04-57-29-118Z"
+    }
+  ]
+}
