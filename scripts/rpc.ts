@@ -27,7 +27,7 @@ export async function anchor(request: Rpc, network: Network) {
   if (chainId !== BigInt(network.chainId)) throw new Error('RPC chain ID mismatch')
   const genesis = await block(request, '0x0').catch(() => null)
   if (network.genesis && genesis?.hash !== network.genesis) throw new Error('RPC genesis mismatch')
-  const finalized = network.id === 'ethereum' ? await block(request, 'finalized').catch(() => null) : null
+  const finalized = network.finalized ? await block(request, 'finalized').catch(() => null) : null
   if (finalized) return { header: finalized, genesisHash: genesis?.hash }
   const tip = await block(request, 'latest')
   return { header: await block(request, numberToHex(tip.number > 32n ? tip.number - 32n : 0n)), genesisHash: genesis?.hash }

@@ -8,7 +8,7 @@ export const simulationBalance = '0x1000000000000000000000000'
 
 export function callParams(input: Input, block: string) {
   const { override, ...rest } = input
-  const transaction = { ...rest, gas: '0x30d40' }
+  const transaction = { ...rest, gas: '0x989680' }
   const overrides = { ...override, ...(input.gasPrice ? { [simulationSender]: { balance: simulationBalance } } : {}) }
   const call = input.gasPrice ? { ...transaction, from: simulationSender } : transaction
   return Object.keys(overrides).length ? [call, block, overrides] : [call, block]

@@ -10,15 +10,19 @@ export type Network = {
   explorer: string
   endpoints: readonly string[]
   genesis?: string
+  /** Reads the finalized block instead of a fixed depth from the tip. */
+  finalized?: boolean
 }
 export const networks: readonly Network[] = [
-  { id: 'ethereum', name: 'Ethereum', chainId: 1, environment: 'Mainnet', kind: 'Reference L1', explorer: 'https://etherscan.io', endpoints: ['https://ethereum-rpc.publicnode.com', 'https://eth.drpc.org'], genesis: '0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3' },
+  { id: 'ethereum', name: 'Ethereum', chainId: 1, environment: 'Mainnet', kind: 'Reference L1', explorer: 'https://etherscan.io', endpoints: ['https://ethereum-rpc.publicnode.com', 'https://eth.drpc.org'], genesis: '0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3', finalized: true },
   { id: 'base', name: 'Base', chainId: 8453, environment: 'Mainnet', kind: 'OP Stack', explorer: 'https://basescan.org', endpoints: ['https://mainnet.base.org', 'https://base-rpc.publicnode.com'] },
   { id: 'arbitrum', name: 'Arbitrum One', chainId: 42161, environment: 'Mainnet', kind: 'Arbitrum Nitro', explorer: 'https://arbiscan.io', endpoints: ['https://arb1.arbitrum.io/rpc', 'https://arbitrum-one-rpc.publicnode.com'] },
   { id: 'optimism', name: 'OP Mainnet', chainId: 10, environment: 'Mainnet', kind: 'OP Stack', explorer: 'https://optimistic.etherscan.io', endpoints: ['https://mainnet.optimism.io', 'https://optimism-rpc.publicnode.com'] },
   { id: 'polygon', name: 'Polygon PoS', chainId: 137, environment: 'Mainnet', kind: 'Sidechain', explorer: 'https://polygonscan.com', endpoints: ['https://polygon-bor-rpc.publicnode.com', 'https://polygon.drpc.org'] },
   { id: 'arc', name: 'Arc', chainId: 5042, environment: 'Mainnet', kind: 'EVM L1', explorer: 'https://arcexplorer.io', endpoints: ['https://rpc.mainnet.arc.io', 'https://arc-rpc.publicnode.com', 'https://arc.nodely.dev'] },
   { id: 'injective', name: 'Injective', chainId: 1776, environment: 'Mainnet', kind: 'Cosmos SDK L1', explorer: 'https://blockscout.injective.network', endpoints: ['https://sentry.evm-rpc.injective.network', 'https://injective-evm-rpc.publicnode.com'] },
+  { id: 'sepolia', name: 'Sepolia', chainId: 11155111, environment: 'Testnet', kind: 'Reference L1', explorer: 'https://sepolia.etherscan.io', endpoints: ['https://ethereum-sepolia-rpc.publicnode.com', 'https://sepolia.gateway.tenderly.co'], genesis: '0x25a5cc106eea7138acab33231d7160d69cb777ee0c2c553fcddf5138993e6dd9', finalized: true },
+  { id: 'base-sepolia', name: 'Base Sepolia', chainId: 84532, environment: 'Testnet', kind: 'OP Stack', explorer: 'https://sepolia.basescan.org', endpoints: ['https://sepolia.base.org', 'https://base-sepolia-rpc.publicnode.com'] },
   { id: 'arc-testnet', name: 'Arc Testnet', chainId: 5042002, environment: 'Testnet', kind: 'EVM L1', explorer: 'https://explorer.testnet.arc.io', endpoints: ['https://rpc.testnet.arc.io', 'https://arc-testnet.drpc.org'] },
 ]
 

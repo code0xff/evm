@@ -101,7 +101,7 @@ const en = {
   'changes.snapshot': 'snapshot ↗',
 
   'm.probes.t': 'Read-only RPC probes',
-  'm.probes.b': 'The scanner checks the chain ID, pins a block and rechecks its hash after the probes run. Ethereum uses the finalized block, falling back to a 32-block depth; other networks use a 32-block depth from the RPC tip. Each opcode or precompile probe is paired with a control call that must return the expected bytes first, so a failing RPC cannot pass as a missing feature.',
+  'm.probes.b': 'The scanner checks the chain ID, pins a block and rechecks its hash after the probes run. Ethereum and Sepolia use the finalized block, falling back to a 32-block depth; other networks use a 32-block depth from the RPC tip. Each opcode or precompile probe is paired with a control call that must return the expected bytes first, so a failing RPC cannot pass as a missing feature.',
   'm.sys.t': 'System contracts and delegation',
   'm.sys.b': 'EIP-4788 and EIP-2935 read the beacon roots and history contracts at the pinned block and must return the exact parent beacon root and parent hash from that block header. Empty return data means the contract is absent. EIP-7702 calls a fixed test EOA with a signed authorization and a state override for the delegate code; an RPC that drops the authorization returns empty data, which stays Unknown.',
   'm.logs.t': 'Native transfer logs',
@@ -223,7 +223,7 @@ const ko: Record<Key, string> = {
   'changes.snapshot': '스냅샷 ↗',
 
   'm.probes.t': '읽기 전용 RPC 프로브',
-  'm.probes.b': '스캐너는 체인 ID를 확인하고 블록을 고정한 뒤, 프로브가 끝나면 그 블록의 해시를 다시 확인합니다. 이더리움은 finalized 블록을 쓰고 없으면 32블록 깊이로 대체하며, 다른 네트워크는 RPC 최신 블록에서 32블록 깊이를 씁니다. 각 옵코드·프리컴파일 프로브에는 먼저 기대한 바이트를 돌려줘야 하는 대조 호출이 붙어 있어서, RPC 장애가 기능 부재로 판정되지 않습니다.',
+  'm.probes.b': '스캐너는 체인 ID를 확인하고 블록을 고정한 뒤, 프로브가 끝나면 그 블록의 해시를 다시 확인합니다. 이더리움과 Sepolia는 finalized 블록을 쓰고 없으면 32블록 깊이로 대체하며, 다른 네트워크는 RPC 최신 블록에서 32블록 깊이를 씁니다. 각 옵코드·프리컴파일 프로브에는 먼저 기대한 바이트를 돌려줘야 하는 대조 호출이 붙어 있어서, RPC 장애가 기능 부재로 판정되지 않습니다.',
   'm.sys.t': '시스템 컨트랙트와 위임',
   'm.sys.b': 'EIP-4788과 EIP-2935는 고정한 블록에서 비콘 루트 컨트랙트와 히스토리 컨트랙트를 읽어, 그 블록 헤더의 부모 비콘 루트와 부모 해시를 정확히 돌려줘야 합니다. 빈 응답은 컨트랙트가 없다는 뜻입니다. EIP-7702는 서명된 위임과 상태 오버라이드로 넣은 위임 코드를 가지고 고정된 테스트 EOA를 호출합니다. 위임 정보를 무시하는 RPC도 빈 응답을 돌려주므로 이 경우는 알 수 없음으로 남습니다.',
   'm.logs.t': '네이티브 전송 로그',
