@@ -19,7 +19,7 @@ The site displays the last committed scan on startup. The scanner writes the lat
 
 ## Coverage
 
-The initial catalog covers Ethereum, Base, Arbitrum One, OP Mainnet, Polygon PoS, Arc mainnet and Arc testnet. The tracked EIPs are 3198 (BASEFEE), 3855 (PUSH0), 1153 (transient storage), 5656 (MCOPY), 2537 (BLS12-381), 7939 (CLZ), 7951 (P-256) and 7708 (native transfer logs).
+The catalog covers Ethereum, Base, Arbitrum One, OP Mainnet, Polygon PoS, Arc mainnet, Injective mainnet and Arc testnet. The tracked EIPs are 3198 (BASEFEE), 3855 (PUSH0), 1153 (transient storage), 5656 (MCOPY), 2537 (BLS12-381), 7939 (CLZ), 7951 (P-256) and 7708 (native transfer logs).
 
 The fork matrix shows fresh verified probes divided by tracked EIPs. The fork headers show the size of the reference lists. Glamsterdam uses a preview list from the Ethereum Foundation announcement. Consensus, networking and other unprobed EIPs remain visible in fork coverage details as untracked.
 

@@ -18,6 +18,7 @@ export const networks: readonly Network[] = [
   { id: 'optimism', name: 'OP Mainnet', chainId: 10, environment: 'Mainnet', kind: 'OP Stack', explorer: 'https://optimistic.etherscan.io', endpoints: ['https://mainnet.optimism.io', 'https://optimism-rpc.publicnode.com'] },
   { id: 'polygon', name: 'Polygon PoS', chainId: 137, environment: 'Mainnet', kind: 'Sidechain', explorer: 'https://polygonscan.com', endpoints: ['https://polygon-bor-rpc.publicnode.com', 'https://polygon.drpc.org'] },
   { id: 'arc', name: 'Arc', chainId: 5042, environment: 'Mainnet', kind: 'EVM L1', explorer: 'https://arcexplorer.io', endpoints: ['https://rpc.mainnet.arc.io', 'https://arc-rpc.publicnode.com', 'https://arc.nodely.dev'] },
+  { id: 'injective', name: 'Injective', chainId: 1776, environment: 'Mainnet', kind: 'EVM L1', explorer: 'https://blockscout.injective.network', endpoints: ['https://sentry.evm-rpc.injective.network', 'https://injective-evm-rpc.publicnode.com'] },
   { id: 'arc-testnet', name: 'Arc Testnet', chainId: 5042002, environment: 'Testnet', kind: 'EVM L1', explorer: 'https://explorer.testnet.arc.io', endpoints: ['https://rpc.testnet.arc.io', 'https://arc-testnet.drpc.org'] },
 ]
 
