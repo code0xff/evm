@@ -1,0 +1,48 @@
+name: Correction
+description: A status on the dashboard looks wrong for a network or EIP.
+title: "[Correction] "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking the evidence. A correction is easiest to act on when it points to something verifiable: an RPC call that returns a different result, an official activation announcement, or a client release note.
+  - type: input
+    id: network
+    attributes:
+      label: Network
+      placeholder: Base
+    validations:
+      required: true
+  - type: input
+    id: eip
+    attributes:
+      label: EIP
+      placeholder: EIP-7702
+    validations:
+      required: true
+  - type: dropdown
+    id: shown
+    attributes:
+      label: Status shown on the dashboard
+      options: [Verified, Partial, Modified, Unsupported, Unknown, Not activated]
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Status you believe is correct
+      options: [Verified, Partial, Modified, Unsupported, Unknown, Not activated]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to official docs, activation announcements or client releases, or an eth_call you ran with its block number and result.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

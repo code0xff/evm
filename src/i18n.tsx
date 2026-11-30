@@ -78,6 +78,7 @@ const en = {
   'detail.tracks': 'Tracks {n} of {total} EIPs in {fork}.',
   'detail.untracked': 'Not probed:',
   'detail.spec': 'Specification ↗',
+  'detail.report': 'Report a correction ↗',
   'detail.observed': 'Last conclusive {time}',
   'detail.never': 'No conclusive observation yet',
   'detail.attempt': ' · last attempt {time}',
@@ -119,6 +120,9 @@ const en = {
 
   'footer.tagline': 'EVM Observatory · public RPC evidence, no backend',
   'footer.source': 'Open source ↗',
+  'footer.report': 'Report a correction',
+  'm.report.t': 'Corrections',
+  'm.report.b': 'The scanner can be wrong: an RPC provider may misbehave, a vector may miss an edge case, or a fork list may change. If a status looks wrong, open a correction issue with a verifiable source or an eth_call result. Every evidence panel links to a pre-filled form.',
 }
 export type Key = keyof typeof en
 
@@ -200,6 +204,7 @@ const ko: Record<Key, string> = {
   'detail.tracks': '{fork}의 EIP {total}개 중 {n}개를 추적합니다.',
   'detail.untracked': '프로브하지 않음:',
   'detail.spec': '명세 ↗',
+  'detail.report': '정정 요청 ↗',
   'detail.observed': '마지막 확정 관측 {time}',
   'detail.never': '아직 확정된 관측 없음',
   'detail.attempt': ' · 마지막 시도 {time}',
@@ -241,6 +246,9 @@ const ko: Record<Key, string> = {
 
   'footer.tagline': 'EVM Observatory · 공개 RPC 근거, 백엔드 없음',
   'footer.source': '오픈 소스 ↗',
+  'footer.report': '정정 요청',
+  'm.report.t': '정정 요청',
+  'm.report.b': '스캐너도 틀릴 수 있습니다. RPC 제공자가 이상하게 응답하거나, 벡터가 예외 상황을 놓치거나, 포크 구성이 바뀔 수 있습니다. 상태가 틀려 보이면 확인 가능한 출처나 eth_call 결과를 붙여 정정 요청 이슈를 올려 주세요. 근거 패널마다 미리 채워진 양식으로 가는 링크가 있습니다.',
 }
 
 export const LOCALES = ['en', 'ko'] as const

@@ -11,6 +11,18 @@ const latestPath = `${base}data/latest.json`
 const formatDate = (value: string) => new Date(value).toISOString().replace('T', ' ').slice(0, 16) + ' UTC'
 const spec = (id: number) => `https://eips.ethereum.org/EIPS/eip-${id}`
 const ext = { target: '_blank', rel: 'noreferrer noopener' } as const
+const statusName: Record<StatusKey, string> = { supported: 'Verified', partial: 'Partial', modified: 'Modified', unsupported: 'Unsupported', unknown: 'Unknown' }
+/** Issue-form prefill: field ids match .github/ISSUE_TEMPLATE/correction.yml. Only public catalog values go in the URL. */
+const correctionUrl = (network?: Network, id?: number, status?: string) => {
+  const q = new URLSearchParams({ template: 'correction.yml' })
+  if (network && id) {
+    q.set('title', `[Correction] ${network.name} EIP-${id}`)
+    q.set('network', network.name)
+    q.set('eip', `EIP-${id}`)
+    if (status) q.set('shown', status)
+  }
+  return `${repository}/issues/new?${q}`
+}
 const statuses: StatusKey[] = ['supported', 'partial', 'modified', 'unsupported', 'unknown']
 
 const tabs = ['hardforks', 'eips', 'changes', 'methodology'] as const
@@ -82,7 +94,11 @@ function Detail({ network, id, result }: { network: Network; id: number; result?
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h3 className="text-[14px] font-medium text-ink-50">EIP-{id} · {eip?.name}</h3>
         <Status result={result} />
-        <a href={spec(id)} {...ext} className={`ml-auto text-[12px] text-ink-400 ${link}`}>{t('detail.spec')}</a>
+        <span className="ml-auto flex gap-3">
+          <a href={spec(id)} {...ext} className={`text-[12px] text-ink-400 ${link}`}>{t('detail.spec')}</a>
+          <a href={correctionUrl(network, id, inactive && (result?.status ?? 'unknown') === 'unknown' ? 'Not activated' : statusName[result?.status ?? 'unknown'])} {...ext}
+            className={`text-[12px] text-ink-400 ${link}`}>{t('detail.report')}</a>
+        </span>
       </div>
       <p className="font-mono text-[12px] text-ink-400">
         {result?.observedAt ? t('detail.observed', { time: formatDate(result.observedAt) }) : t('detail.never')}
@@ -302,7 +318,7 @@ function Changes({ data }: { data: Snapshot }) {
   </Panel>
 }
 
-const sections = ['probes', 'sys', 'logs', 'status', 'stale', 'fork', 'early'] as const
+const sections = ['probes', 'sys', 'logs', 'status', 'stale', 'fork', 'early', 'report'] as const
 
 function Methodology() {
   const { t } = useT()
@@ -365,7 +381,10 @@ function App() {
     </main>
     <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-ink-800 px-4 py-5 font-mono text-[11px] text-ink-400 sm:px-6">
       <span>{t('footer.tagline')}</span>
-      <a href={repository} {...ext} className={link}>{t('footer.source')}</a>
+      <span className="flex gap-4">
+        <a href={correctionUrl()} {...ext} className={link}>{t('footer.report')}</a>
+        <a href={repository} {...ext} className={link}>{t('footer.source')}</a>
+      </span>
     </footer>
   </>
 }

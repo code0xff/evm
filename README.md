@@ -40,6 +40,8 @@ Set **Settings → Pages → Build and deployment → Source** to **GitHub Actio
 
 ## Contribute
 
+If a status looks wrong, open a [correction issue](https://github.com/code0xff/evm/issues/new?template=correction.yml) with an official source or an `eth_call` result. Each evidence panel on the site links to the form with the network, EIP and shown status filled in.
+
 Add public, credential-free RPCs in `src/catalog.ts`. Document fork membership, chain IDs and sources when editing the catalog. Add deterministic vectors in `scripts/probes.ts` and verify the positive and negative cases against Foundry. Include official sources for reviewed differences and activation claims.
 
 ## License
