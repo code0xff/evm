@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { eips, forks, networks, repository, type Network } from './catalog'
 import { I18nProvider, LocaleSwitch, useT, type Translate } from './i18n'
 import { snapshot, stale, type Assessment, type Snapshot, type Status as StatusKey } from './model'
-import { chip, Icon, iconBtn, label, link, Mark, navItem, PageHead, Panel, Stat, Status, StatusMark, Tag } from './ui'
+import { chip, Icon, iconBtn, label, link, Mark, navItem, Out, PageHead, Panel, Stat, Status, StatusMark, Tag } from './ui'
 import './style.css'
 
 const base = import.meta.env.BASE_URL
@@ -95,9 +95,9 @@ function Detail({ network, id, result }: { network: Network; id: number; result?
         <h3 className="text-[14px] font-medium text-ink-50">EIP-{id} · {eip?.name}</h3>
         <Status result={result} />
         <span className="ml-auto flex gap-3">
-          <a href={spec(id)} {...ext} className={`text-[12px] text-ink-400 ${link}`}>{t('detail.spec')}</a>
+          <a href={spec(id)} {...ext} className={`text-[12px] text-ink-400 ${link}`}>{t('detail.spec')}<Out /></a>
           <a href={correctionUrl(network, id, inactive && (result?.status ?? 'unknown') === 'unknown' ? 'Not activated' : statusName[result?.status ?? 'unknown'])} {...ext}
-            className={`text-[12px] text-ink-400 ${link}`}>{t('detail.report')}</a>
+            className={`text-[12px] text-ink-400 ${link}`}>{t('detail.report')}<Out /></a>
         </span>
       </div>
       <p className="font-mono text-[12px] text-ink-400">
@@ -116,14 +116,14 @@ function Detail({ network, id, result }: { network: Network; id: number; result?
             <dl className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-ink-800 px-3 py-3 font-mono text-[12px]">
               <Row k={t('ev.method')} v={item.method} />
               {item.endpoint && <Row k={t('ev.endpoint')} v={item.endpoint} />}
-              {item.block && <Row k={t('ev.block')} v={<><a href={`${network.explorer}/block/${item.block}`} {...ext} className={link}>{item.block} ↗</a><br /><span className="text-ink-400">{item.blockHash}</span></>} />}
-              {item.txHash && <Row k={t('ev.tx')} v={<a href={`${network.explorer}/tx/${item.txHash}`} {...ext} className={link}>{item.txHash} ↗</a>} />}
+              {item.block && <Row k={t('ev.block')} v={<><a href={`${network.explorer}/block/${item.block}`} {...ext} className={link}>{item.block}<Out /></a><br /><span className="text-ink-400">{item.blockHash}</span></>} />}
+              {item.txHash && <Row k={t('ev.tx')} v={<a href={`${network.explorer}/tx/${item.txHash}`} {...ext} className={link}>{item.txHash}<Out /></a>} />}
               {item.to && <Row k={t('ev.to')} v={item.to} />}
               {item.gasPrice && <Row k={t('ev.gas')} v={item.gasPrice} />}
               {item.input && <Row k={t('ev.input')} v={item.input} />}
               <Row k={t('ev.expected')} v={item.expected} />
               <Row k={t('ev.observed')} v={item.actual} />
-              {item.source && <Row k={t('ev.source')} v={<a href={item.source} {...ext} className={link}>{t('ev.docs')}</a>} />}
+              {item.source && <Row k={t('ev.source')} v={<a href={item.source} {...ext} className={link}>{t('ev.docs')}<Out /></a>} />}
             </dl>
           </details>
         ))}
@@ -189,7 +189,7 @@ function Matrix({ data, tab, network: selNetwork, selKey }: { data?: Snapshot; t
               <th scope="col" className={`sticky left-0 z-10 border-r border-b border-ink-800 bg-ink-900 px-4 py-3 sm:px-5 ${label}`}>{t('matrix.network')}</th>
               {hardforks ? forks.map(f => (
                 <th key={f.id} scope="col" className="border-b border-l border-ink-800 px-3 py-3 align-top font-normal first-of-type:border-l-0">
-                  <a href={f.source} {...ext} className="text-[13px] font-medium text-ink-100 hover:underline">{f.name}</a>
+                  <a href={f.source} {...ext} className="text-[13px] font-medium text-ink-100 hover:underline">{f.name}<Out /></a>
                   <span className="mt-0.5 block font-mono text-[11px] text-ink-400">{f.date ?? t('matrix.unscheduled')}</span>
                   <span className="block font-mono text-[11px] text-ink-500">{t('matrix.tracked', { n: forkEips(f).length, total: f.ids.length })}</span>
                 </th>
@@ -311,7 +311,7 @@ function Changes({ data }: { data: Snapshot }) {
             {networks.find(n => n.id === event.network)?.name ?? event.network} <span className="font-mono text-ink-400">· EIP-{event.eip}</span>
           </a>
           <span className="flex items-center gap-2"><StatusMark status={event.from} /><span className="text-ink-500">→</span><StatusMark status={event.to} />{event.early && <Tag>{t('tag.early')}</Tag>}</span>
-          <a href={`${base}data/snapshots/${event.snapshot}.json`} {...ext} className={`font-mono text-[12px] text-ink-400 ${link}`}>{t('changes.snapshot')}</a>
+          <a href={`${base}data/snapshots/${event.snapshot}.json`} {...ext} className={`font-mono text-[12px] text-ink-400 ${link}`}>{t('changes.snapshot')}<Out /></a>
         </li>
       ))}
     </ol>
@@ -330,7 +330,7 @@ function Methodology() {
         </Panel>
       ))}
     </div>
-    <p className="text-[13px] text-ink-400">{t('m.repro.pre')} <code className="font-mono text-ink-200">eth_call</code> {t('m.repro.post')} <a href={repository + '#interpret-and-reproduce-the-evidence'} {...ext} className={link}>README</a>.</p>
+    <p className="text-[13px] text-ink-400">{t('m.repro.pre')} <code className="font-mono text-ink-200">eth_call</code> {t('m.repro.post')} <a href={repository + '#interpret-and-reproduce-the-evidence'} {...ext} className={link}>README<Out /></a>.</p>
   </>
 }
 
@@ -382,8 +382,8 @@ function App() {
     <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-ink-800 px-4 py-5 font-mono text-[11px] text-ink-400 sm:px-6">
       <span>{t('footer.tagline')}</span>
       <span className="flex gap-4">
-        <a href={correctionUrl()} {...ext} className={link}>{t('footer.report')}</a>
-        <a href={repository} {...ext} className={link}>{t('footer.source')}</a>
+        <a href={correctionUrl()} {...ext} className={link}>{t('footer.report')}<Out /></a>
+        <a href={repository} {...ext} className={link}>{t('footer.source')}<Out /></a>
       </span>
     </footer>
   </>
